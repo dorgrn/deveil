@@ -12,7 +12,7 @@
 - **Audits 15+ agents in one command:** `brew install dorgrn/tap/deveil && deveil audit` (Claude Code, Cursor, Codex, Copilot, Windsurf, Gemini CLI, OpenCode).
 - **Deep static decoding + taint:** 4-layer nested base64/hex/gzip/zlib, tree-sitter taint across code fences, and SkillCamo image/cloze-split injections.
 - **Rug-pull defense:** `deveil lock` / `verify` pins SHA-256 hashes of approved skills & MCP scripts and fails CI on silent drift.
-- **Try in browser (WASM, in-tab):** **[deveil.dev](https://deveil.dev)**
+- **Try in browser (WASM, in-tab):** **[dorgrn.github.io/deveil](https://dorgrn.github.io/deveil/)**
 
 ![deveil audit finding a malicious skill](docs/demo.gif)
 
