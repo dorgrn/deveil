@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"io"
 
-	"github.com/dorgrn/decloak/internal/model"
-	"github.com/dorgrn/decloak/internal/version"
+	"github.com/dorgrn/deveil/internal/model"
+	"github.com/dorgrn/deveil/internal/version"
 )
 
 type JSONReporter struct {
@@ -26,7 +26,7 @@ func (jr *JSONReporter) Write(findings []model.Finding) error {
 	}
 	tool := jr.tool
 	if tool == "" {
-		tool = "decloak"
+		tool = "deveil"
 	}
 	env := jsonReportEnvelope{
 		Tool:     tool,

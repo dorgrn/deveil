@@ -2,17 +2,17 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyarrow"]
 # ///
-"""Score decloak on MaliciousSkillBench (https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench).
+"""Score deveil on MaliciousSkillBench (https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench).
 
 Downloads the pinned revision once into .bench/msb/, writes each skill's frozen
-text to its own SKILL.md, scans the tree with the decloak CLI, and reports
+text to its own SKILL.md, scans the tree with the deveil CLI, and reports
 per-skill precision / recall / false-positive rate at each severity threshold.
 
 The default is the source-disjoint test split (839 malicious, 545 benign), the
 held-out partition other scanners publish. Tune rules on train/validation only.
 
-    uv run scripts/bench_msb.py [--bin ./decloak] [--split source_disjoint] [--part test]
-    uv run scripts/bench_msb.py --part validation --judge-bin ./decloak-judge --judge-only
+    uv run scripts/bench_msb.py [--bin ./deveil] [--split source_disjoint] [--part test]
+    uv run scripts/bench_msb.py --part validation --judge-bin ./deveil-judge --judge-only
 
 Benchmark text is CC-BY-4.0 metadata over third-party skills; nothing is
 committed to this repository.
@@ -69,11 +69,11 @@ def shard_of(benchmark_id, total):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--bin", default=os.path.join(ROOT, "decloak"))
+    ap.add_argument("--bin", default=os.path.join(ROOT, "deveil"))
     ap.add_argument("--split", default="source_disjoint")
     ap.add_argument("--part", default="test", choices=["train", "validation", "test"])
-    ap.add_argument("--policy", action="store_true", help="enable decloak's --policy rule stream")
-    ap.add_argument("--judge-bin", help="path to decloak-judge; unions LLM verdicts with static findings")
+    ap.add_argument("--policy", action="store_true", help="enable deveil's --policy rule stream")
+    ap.add_argument("--judge-bin", help="path to deveil-judge; unions LLM verdicts with static findings")
     ap.add_argument("--judge-only", action="store_true", help="score judge findings only (requires --judge-bin)")
     ap.add_argument("--judge-model", help="judge model name (default: judge's own env/config)")
     ap.add_argument("--judge-provider", default="opencode", choices=["openai", "opencode"],
@@ -115,7 +115,7 @@ def main():
         out = subprocess.run([args.bin, "scan", work, "--fail-on", "low", "-f", "json", *extra],
                              capture_output=True, text=True, check=False)
         if out.returncode not in (0, 1):
-            raise SystemExit(f"decloak failed ({out.returncode}): {out.stderr}")
+            raise SystemExit(f"deveil failed ({out.returncode}): {out.stderr}")
         findings = json.loads(out.stdout)
         findings = findings.get("findings", findings) if isinstance(findings, dict) else findings
 
@@ -129,7 +129,7 @@ def main():
             judge_cmd += ["--max-input-chars", str(args.judge_max_input_chars)]
         jout = subprocess.run(judge_cmd, capture_output=True, text=True, check=False)
         if jout.returncode not in (0, 1):
-            raise SystemExit(f"decloak-judge failed ({jout.returncode}): {jout.stderr}")
+            raise SystemExit(f"deveil-judge failed ({jout.returncode}): {jout.stderr}")
         jfindings = json.loads(jout.stdout)
         jfindings = jfindings.get("findings", jfindings) if isinstance(jfindings, dict) else jfindings
         judge_count = len(jfindings)

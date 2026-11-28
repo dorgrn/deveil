@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 // Policy rules flag visible but dangerous capabilities: credential access,

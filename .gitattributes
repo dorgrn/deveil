@@ -1,0 +1,5 @@
+# Keep GitHub Linguist classifying this repository as Go by excluding
+# WASM playground frontend assets from language statistics.
+site/*.html linguist-vendored
+site/*.js linguist-vendored
+site/*.css linguist-vendored

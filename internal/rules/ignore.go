@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 // IgnoreEntry suppresses findings matching an optional rule ID and/or path pattern.
@@ -47,7 +47,7 @@ func (f *IgnoreFilter) AddEntry(e IgnoreEntry) {
 	f.entries = append(f.entries, e)
 }
 
-// LoadIgnoreFile reads a .decloakignore file. If optional is true and the file
+// LoadIgnoreFile reads a .deveilignore file. If optional is true and the file
 // does not exist, an empty filter is returned with no error.
 func LoadIgnoreFile(path string, optional bool) (*IgnoreFilter, error) {
 	file, err := os.Open(path)

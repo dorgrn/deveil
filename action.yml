@@ -1,4 +1,4 @@
-name: decloak
+name: deveil
 description: Scan AI agent skills, rules files, and MCP servers for hidden instructions and payloads. Offline, no API key.
 author: dorgrn
 branding:
@@ -19,10 +19,10 @@ inputs:
     description: Enable opt-in capability policy checks (--policy).
     default: "false"
   sarif:
-    description: Write results to decloak.sarif and upload them to GitHub code scanning (needs security-events write permission).
+    description: Write results to deveil.sarif and upload them to GitHub code scanning (needs security-events write permission).
     default: "false"
   version:
-    description: decloak release to use, e.g. v0.2.0, or "latest".
+    description: deveil release to use, e.g. v0.2.0, or "latest".
     default: latest
 
 outputs:
@@ -33,23 +33,23 @@ outputs:
 runs:
   using: composite
   steps:
-    - name: Install decloak
+    - name: Install deveil
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
-        DECLOAK_VERSION: ${{ inputs.version }}
+        DEVEIL_VERSION: ${{ inputs.version }}
       run: |
         set -euo pipefail
         os=$(uname -s | tr '[:upper:]' '[:lower:]')
         arch=$(uname -m); case "$arch" in x86_64) arch=amd64;; aarch64|arm64) arch=arm64;; esac
-        tag="$DECLOAK_VERSION"
+        tag="$DEVEIL_VERSION"
         if [ "$tag" = "latest" ]; then
-          tag=$(gh release view -R dorgrn/decloak --json tagName -q .tagName)
+          tag=$(gh release view -R dorgrn/deveil --json tagName -q .tagName)
         fi
-        dir="$RUNNER_TEMP/decloak"; mkdir -p "$dir"
-        gh release download "$tag" -R dorgrn/decloak -D "$dir" \
-          -p "decloak_${tag#v}_${os}_${arch}.tar.gz" -p checksums.txt
-        (cd "$dir" && sha256sum --check --ignore-missing checksums.txt && tar xzf "decloak_${tag#v}_${os}_${arch}.tar.gz" decloak)
+        dir="$RUNNER_TEMP/deveil"; mkdir -p "$dir"
+        gh release download "$tag" -R dorgrn/deveil -D "$dir" \
+          -p "deveil_${tag#v}_${os}_${arch}.tar.gz" -p checksums.txt
+        (cd "$dir" && sha256sum --check --ignore-missing checksums.txt && tar xzf "deveil_${tag#v}_${os}_${arch}.tar.gz" deveil)
         echo "$dir" >> "$GITHUB_PATH"
 
     - name: Scan
@@ -71,23 +71,23 @@ runs:
         fi
         if [ "$SARIF" = "true" ]; then
           args+=(--format sarif)
-          echo "sarif-file=decloak.sarif" >> "$GITHUB_OUTPUT"
+          echo "sarif-file=deveil.sarif" >> "$GITHUB_OUTPUT"
         fi
 
         if [ "$CHANGED_ONLY" = "true" ] && [ "$EVENT" = "pull_request" ] && [ -n "$BASE_REF" ]; then
           git fetch --no-tags --depth=1 origin "$BASE_REF" >/dev/null 2>&1 || true
           changed=$(git diff --name-only --diff-filter=ACMR "origin/$BASE_REF"...HEAD 2>/dev/null || git diff --name-only --diff-filter=ACMR "origin/$BASE_REF" HEAD)
           echo "Scanning $(printf '%s\n' "$changed" | grep -c . || true) changed files"
-          cmd=(decloak scan --stdin-paths "${args[@]}")
+          cmd=(deveil scan --stdin-paths "${args[@]}")
           input="$changed"
         else
           read -r -a paths <<< "$INPUT_PATH"
-          cmd=(decloak scan "${args[@]}" "${paths[@]}")
+          cmd=(deveil scan "${args[@]}" "${paths[@]}")
           input=""
         fi
 
         if [ "$SARIF" = "true" ]; then
-          printf '%s' "$input" | "${cmd[@]}" > decloak.sarif; rc=$?
+          printf '%s' "$input" | "${cmd[@]}" > deveil.sarif; rc=$?
         else
           printf '%s' "$input" | "${cmd[@]}"; rc=$?
         fi
@@ -98,12 +98,12 @@ runs:
       if: inputs.sarif == 'true' && always()
       uses: github/codeql-action/upload-sarif@v4
       with:
-        sarif_file: decloak.sarif
-        category: decloak
+        sarif_file: deveil.sarif
+        category: deveil
 
     - name: Enforce severity gate
       if: steps.scan.outputs.exit-code == '1'
       shell: bash
       run: |
-        echo "::error::decloak found issues at or above '${{ inputs.fail-on }}' severity"
+        echo "::error::deveil found issues at or above '${{ inputs.fail-on }}' severity"
         exit 1

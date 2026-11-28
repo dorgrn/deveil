@@ -1,6 +1,6 @@
 // Package judge implements an optional LLM-as-a-judge client for semantic
-// review of agent instruction files. It backs the separate decloak-judge
-// binary and is intentionally not linked into the offline decloak binary.
+// review of agent instruction files. It backs the separate deveil-judge
+// binary and is intentionally not linked into the offline deveil binary.
 package judge
 
 import (
@@ -20,7 +20,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 // RuleID is the finding identifier used for semantic judge verdicts.
@@ -122,7 +122,7 @@ type Client struct {
 // NewClient validates cfg and returns a judge client.
 func NewClient(cfg Config) (*Client, error) {
 	if strings.TrimSpace(cfg.Model) == "" {
-		return nil, fmt.Errorf("judge model is required; set --model or DECLOAK_JUDGE_MODEL")
+		return nil, fmt.Errorf("judge model is required; set --model or DEVEIL_JUDGE_MODEL")
 	}
 	base := strings.TrimSpace(cfg.BaseURL)
 	if base == "" {
@@ -133,7 +133,7 @@ func NewClient(cfg Config) (*Client, error) {
 		return nil, fmt.Errorf("invalid judge base URL %q: expected an http(s) URL", base)
 	}
 	if cfg.APIKey == "" && u.Hostname() == "api.openai.com" {
-		return nil, fmt.Errorf("judge API key is required for api.openai.com; set --api-key or DECLOAK_JUDGE_API_KEY")
+		return nil, fmt.Errorf("judge API key is required for api.openai.com; set --api-key or DEVEIL_JUDGE_API_KEY")
 	}
 	if cfg.Timeout <= 0 {
 		cfg.Timeout = 90 * time.Second

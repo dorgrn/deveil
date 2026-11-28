@@ -3,7 +3,7 @@ package rules
 import (
 	"testing"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 // policyIDs scans Markdown content with the policy layer enabled and counts

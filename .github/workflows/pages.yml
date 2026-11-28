@@ -1,12 +1,12 @@
 name: Pages
 
-# Publishes the in-browser demo (site/ + decloak.wasm) to GitHub Pages.
+# Publishes the in-browser demo (site/ + deveil.wasm) to GitHub Pages.
 on:
   push:
     branches: [main]
     paths:
       - "site/**"
-      - "cmd/decloak-wasm/**"
+      - "cmd/deveil-wasm/**"
       - "internal/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
           mkdir -p _site
           cp site/* _site/
           cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" _site/
-          GOOS=js GOARCH=wasm go build -trimpath -ldflags="-s -w" -o _site/decloak.wasm ./cmd/decloak-wasm
+          GOOS=js GOARCH=wasm go build -trimpath -ldflags="-s -w" -o _site/deveil.wasm ./cmd/deveil-wasm
           ls -la _site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

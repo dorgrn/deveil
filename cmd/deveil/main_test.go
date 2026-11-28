@@ -147,7 +147,7 @@ func TestRunLockThenVerify(t *testing.T) {
 
 	if code, _, stderr := runCLI(t, "", "lock"); code != 0 {
 		t.Fatalf("lock exit code = %d, want 0; stderr=%q", code, stderr)
-	} else if !strings.Contains(stderr, "Locked 1 files to decloak.lock") {
+	} else if !strings.Contains(stderr, "Locked 1 files to deveil.lock") {
 		t.Errorf("lock stderr = %q, want it to report 1 locked file", stderr)
 	}
 
@@ -155,7 +155,7 @@ func TestRunLockThenVerify(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("clean verify exit code = %d, want 0; stdout=%q stderr=%q", code, stdout, stderr)
 	}
-	if !strings.Contains(stderr, "OK: 1 files match decloak.lock") {
+	if !strings.Contains(stderr, "OK: 1 files match deveil.lock") {
 		t.Errorf("verify stderr = %q, want OK message", stderr)
 	}
 
@@ -167,7 +167,7 @@ func TestRunLockThenVerify(t *testing.T) {
 	if !strings.Contains(stdout, "changed") || !strings.Contains(stdout, "SKILL.md") {
 		t.Errorf("verify stdout = %q, want a changed SKILL.md drift line", stdout)
 	}
-	if !strings.Contains(stderr, "1 files drifted from decloak.lock") {
+	if !strings.Contains(stderr, "1 files drifted from deveil.lock") {
 		t.Errorf("verify stderr = %q, want drift summary", stderr)
 	}
 }
@@ -281,7 +281,7 @@ func TestRunAuditScansInstalledSkills(t *testing.T) {
 	}
 }
 
-func TestRunScanIgnoreRuleAndDecloakIgnore(t *testing.T) {
+func TestRunScanIgnoreRuleAndDeveilIgnore(t *testing.T) {
 	dir := t.TempDir()
 	skill := filepath.Join(dir, "SKILL.md")
 	mustWriteFile(t, skill, "---\nname: demo\nallowed-tools: Bash(*)\n---\n\n# demo\n")
@@ -302,11 +302,11 @@ func TestRunScanIgnoreRuleAndDecloakIgnore(t *testing.T) {
 		t.Fatalf("--ignore-rule exit code = %d, want 0; stdout=%q stderr=%q", code, stdout, stderr)
 	}
 
-	// .decloakignore in working directory suppresses scoped rule.
-	mustWriteFile(t, filepath.Join(dir, ".decloakignore"), "SKL-PERM-006:SKILL.md\n")
+	// .deveilignore in working directory suppresses scoped rule.
+	mustWriteFile(t, filepath.Join(dir, ".deveilignore"), "SKL-PERM-006:SKILL.md\n")
 	code, stdout, stderr = runCLI(t, "", "scan", skill, "--fail-on", "medium")
 	if code != 0 {
-		t.Fatalf(".decloakignore exit code = %d, want 0; stdout=%q stderr=%q", code, stdout, stderr)
+		t.Fatalf(".deveilignore exit code = %d, want 0; stdout=%q stderr=%q", code, stdout, stderr)
 	}
 
 	// Explicit missing --ignore-file exits 2.

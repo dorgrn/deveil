@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 func TestResolveMCPServerScripts(t *testing.T) {

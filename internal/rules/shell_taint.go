@@ -3,7 +3,7 @@ package rules
 import (
 	"regexp"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 	"github.com/odvcencio/gotreesitter"
 )
 

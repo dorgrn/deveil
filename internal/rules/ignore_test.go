@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 func TestParseIgnoreFileAndMatch(t *testing.T) {
@@ -88,7 +88,7 @@ func TestParseIgnoreFileInvalidLine(t *testing.T) {
 
 func TestLoadIgnoreFileOptional(t *testing.T) {
 	dir := t.TempDir()
-	missing := filepath.Join(dir, ".decloakignore")
+	missing := filepath.Join(dir, ".deveilignore")
 
 	f, err := LoadIgnoreFile(missing, true)
 	if err != nil {

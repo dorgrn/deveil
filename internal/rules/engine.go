@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dorgrn/decloak/internal/model"
-	"github.com/dorgrn/decloak/internal/parser"
+	"github.com/dorgrn/deveil/internal/model"
+	"github.com/dorgrn/deveil/internal/parser"
 	"github.com/odvcencio/gotreesitter"
 )
 
@@ -85,12 +85,12 @@ func (e *Engine) Run(ctx context.Context, targets []model.TargetFile) ([]model.F
 				fileFindings, err := e.scanTarget(wp, target)
 				if e.cfg.Verbose {
 					if d := time.Since(started); d > slowFileThreshold {
-						fmt.Fprintf(os.Stderr, "[decloak] slow: %s took %v\n", target.Path, d.Round(time.Millisecond))
+						fmt.Fprintf(os.Stderr, "[deveil] slow: %s took %v\n", target.Path, d.Round(time.Millisecond))
 					}
 				}
 				if err != nil {
 					if e.cfg.Verbose {
-						fmt.Fprintf(os.Stderr, "[decloak] error scanning %s: %v\n", target.Path, err)
+						fmt.Fprintf(os.Stderr, "[deveil] error scanning %s: %v\n", target.Path, err)
 					}
 					continue
 				}
@@ -146,7 +146,7 @@ func (e *Engine) scanSource(wp *parser.WorkerParsers, target model.TargetFile, s
 	// run so an encoded payload or hidden instruction inside one is caught.
 	if target.Language != model.LangMarkdown && isMinified(src) {
 		if e.cfg.Verbose {
-			fmt.Fprintf(os.Stderr, "[decloak] minified, AST rules skipped: %s\n", target.Path)
+			fmt.Fprintf(os.Stderr, "[deveil] minified, AST rules skipped: %s\n", target.Path)
 		}
 		findings = append(findings, InspectInstructionText(target, target.Language, src)...)
 		findings = append(findings, InspectDecodedPayloads(target, target.Language, src)...)

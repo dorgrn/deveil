@@ -1,4 +1,4 @@
-module github.com/dorgrn/decloak
+module github.com/dorgrn/deveil
 
 go 1.26.0
 

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files")
@@ -158,14 +158,14 @@ func TestNewReporterRejectsUnknownFormat(t *testing.T) {
 
 func TestNewReporterAsNamesCompanionTool(t *testing.T) {
 	var buf bytes.Buffer
-	r, err := NewReporterAs("decloak-judge", "json", &buf)
+	r, err := NewReporterAs("deveil-judge", "json", &buf)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := r.Write(sampleFindings()); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(buf.String(), `"tool": "decloak-judge"`) {
+	if !strings.Contains(buf.String(), `"tool": "deveil-judge"`) {
 		t.Errorf("expected companion tool name in:\n%s", buf.String())
 	}
 }

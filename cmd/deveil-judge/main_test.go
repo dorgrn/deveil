@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/dorgrn/decloak/internal/judge"
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/judge"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 func TestApplyProviderOpenCode(t *testing.T) {
@@ -104,7 +104,7 @@ const (
 
 func runCLI(t *testing.T, args ...string) (int, string, string) {
 	t.Helper()
-	t.Setenv("DECLOAK_JUDGE_API_KEY", "")
+	t.Setenv("DEVEIL_JUDGE_API_KEY", "")
 	t.Setenv("OPENCODE_API_KEY", "")
 	t.Setenv("OPENAI_API_KEY", "")
 	var stdout, stderr bytes.Buffer
@@ -267,14 +267,14 @@ func TestFormatHints(t *testing.T) {
 }
 
 func TestEnvHelpers(t *testing.T) {
-	t.Setenv("DECLOAK_TEST_ENV", "set")
-	if envOr("DECLOAK_TEST_ENV", "x") != "set" || envOr("DECLOAK_TEST_UNSET_ENV", "x") != "x" {
+	t.Setenv("DEVEIL_TEST_ENV", "set")
+	if envOr("DEVEIL_TEST_ENV", "x") != "set" || envOr("DEVEIL_TEST_UNSET_ENV", "x") != "x" {
 		t.Error("envOr")
 	}
 	if firstNonEmpty("", "b", "c") != "b" || firstNonEmpty() != "" {
 		t.Error("firstNonEmpty")
 	}
-	if d := defaultCacheDir(); d != "" && !strings.HasSuffix(d, filepath.Join("decloak", "judge")) {
+	if d := defaultCacheDir(); d != "" && !strings.HasSuffix(d, filepath.Join("deveil", "judge")) {
 		t.Errorf("defaultCacheDir = %q", d)
 	}
 }

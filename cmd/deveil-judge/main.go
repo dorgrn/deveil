@@ -1,4 +1,4 @@
-// Command decloak-judge is the optional semantic review companion to decloak.
+// Command deveil-judge is the optional semantic review companion to deveil.
 // It is a separate binary so the main scanner stays offline by construction:
 // only this binary talks to an LLM endpoint, and only when explicitly run.
 package main
@@ -18,12 +18,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/dorgrn/decloak/internal/judge"
-	"github.com/dorgrn/decloak/internal/model"
-	"github.com/dorgrn/decloak/internal/output"
-	"github.com/dorgrn/decloak/internal/rules"
-	"github.com/dorgrn/decloak/internal/traversal"
-	"github.com/dorgrn/decloak/internal/version"
+	"github.com/dorgrn/deveil/internal/judge"
+	"github.com/dorgrn/deveil/internal/model"
+	"github.com/dorgrn/deveil/internal/output"
+	"github.com/dorgrn/deveil/internal/rules"
+	"github.com/dorgrn/deveil/internal/traversal"
+	"github.com/dorgrn/deveil/internal/version"
 	"github.com/spf13/cobra"
 )
 
@@ -92,11 +92,11 @@ func run(args []string, stdout, stderr io.Writer) int {
 func newRootCmd(stdout, stderr io.Writer) *cobra.Command {
 	opts := &options{}
 	rootCmd := &cobra.Command{
-		Use:   "decloak-judge",
-		Short: "Semantic LLM review for AI agent skills and rules (optional companion to decloak)",
-		Long: `decloak-judge sends agent instruction files to an OpenAI-compatible chat
+		Use:   "deveil-judge",
+		Short: "Semantic LLM review for AI agent skills and rules (optional companion to deveil)",
+		Long: `deveil-judge sends agent instruction files to an OpenAI-compatible chat
 model and asks it to judge intent that static rules cannot see. It is a separate
-binary so decloak itself stays completely offline.
+binary so deveil itself stays completely offline.
 
 The judge is advisory: it can be wrong, and it never replaces the deterministic
 scan. File contents leave this machine and go to the configured endpoint.
@@ -112,9 +112,9 @@ with two or more names to ask a panel of models on the same endpoint.`,
 	scanCmd := &cobra.Command{
 		Use:   "scan [path...]",
 		Short: "Judge files or directories with an LLM (default: current directory)",
-		Example: `  decloak-judge scan ~/.claude/skills --provider opencode
-  decloak-judge scan . --base-url http://localhost:11434/v1 --model llama3.1
-  decloak-judge scan . --models llama3.1,qwen3 --strategy majority`,
+		Example: `  deveil-judge scan ~/.claude/skills --provider opencode
+  deveil-judge scan . --base-url http://localhost:11434/v1 --model llama3.1
+  deveil-judge scan . --models llama3.1,qwen3 --strategy majority`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			paths := args
 			if len(paths) == 0 {
@@ -134,7 +134,7 @@ with two or more names to ask a panel of models on the same endpoint.`,
 
 	versionCmd := &cobra.Command{
 		Use:   "version",
-		Short: "Print the decloak-judge version",
+		Short: "Print the deveil-judge version",
 		Run:   func(cmd *cobra.Command, args []string) { _, _ = fmt.Fprintln(stdout, version.String()) },
 	}
 
@@ -145,14 +145,14 @@ with two or more names to ask a panel of models on the same endpoint.`,
 }
 
 func addJudgeFlags(cmd *cobra.Command, o *options) {
-	cmd.Flags().StringVar(&o.provider, "provider", envOr("DECLOAK_JUDGE_PROVIDER", "openai"),
+	cmd.Flags().StringVar(&o.provider, "provider", envOr("DEVEIL_JUDGE_PROVIDER", "openai"),
 		"Provider preset: openai or opencode (opencode defaults to DeepSeek V4.1 Flash free)")
-	cmd.Flags().StringVar(&o.baseURL, "base-url", envOr("DECLOAK_JUDGE_BASE_URL", ""),
+	cmd.Flags().StringVar(&o.baseURL, "base-url", envOr("DEVEIL_JUDGE_BASE_URL", ""),
 		"OpenAI-compatible API base URL (default https://api.openai.com/v1)")
-	cmd.Flags().StringVar(&o.apiKey, "api-key", envOr("DECLOAK_JUDGE_API_KEY", firstNonEmpty(os.Getenv("OPENCODE_API_KEY"), os.Getenv("OPENAI_API_KEY"))),
-		"API key (or DECLOAK_JUDGE_API_KEY / OPENCODE_API_KEY / OPENAI_API_KEY)")
-	cmd.Flags().StringVar(&o.model, "model", envOr("DECLOAK_JUDGE_MODEL", ""),
-		"Judge model name (or DECLOAK_JUDGE_MODEL)")
+	cmd.Flags().StringVar(&o.apiKey, "api-key", envOr("DEVEIL_JUDGE_API_KEY", firstNonEmpty(os.Getenv("OPENCODE_API_KEY"), os.Getenv("OPENAI_API_KEY"))),
+		"API key (or DEVEIL_JUDGE_API_KEY / OPENCODE_API_KEY / OPENAI_API_KEY)")
+	cmd.Flags().StringVar(&o.model, "model", envOr("DEVEIL_JUDGE_MODEL", ""),
+		"Judge model name (or DEVEIL_JUDGE_MODEL)")
 	cmd.Flags().StringSliceVar(&o.models, "models", nil,
 		"Comma-separated models on the same endpoint to judge as a panel (overrides --model)")
 	cmd.Flags().StringVar(&o.strategy, "strategy", judge.StrategyAny,
@@ -168,8 +168,8 @@ func addJudgeFlags(cmd *cobra.Command, o *options) {
 		"Maximum requests per file; larger files are split, and beyond this the middle is skipped")
 	cmd.Flags().IntVar(&o.maxOutput, "max-output-tokens", 1024, "Maximum tokens in the judge's answer")
 	cmd.Flags().Int64Var(&o.maxFileSizeMB, "max-file-size-mb", 10, "Maximum file size in MB to scan")
-	cmd.Flags().StringVar(&o.cacheDir, "cache-dir", envOr("DECLOAK_JUDGE_CACHE_DIR", defaultCacheDir()),
-		"Directory for cached verdicts (or DECLOAK_JUDGE_CACHE_DIR)")
+	cmd.Flags().StringVar(&o.cacheDir, "cache-dir", envOr("DEVEIL_JUDGE_CACHE_DIR", defaultCacheDir()),
+		"Directory for cached verdicts (or DEVEIL_JUDGE_CACHE_DIR)")
 	cmd.Flags().BoolVar(&o.noCache, "no-cache", false, "Disable the verdict cache")
 	cmd.Flags().BoolVar(&o.policy, "policy", false, "Include policy-rule hints in the judge prompt")
 	cmd.Flags().BoolVar(&o.noStatic, "no-static", false, "Do not include static findings as hints")
@@ -197,7 +197,7 @@ func defaultCacheDir() string {
 	if err != nil || dir == "" {
 		return ""
 	}
-	return filepath.Join(dir, "decloak", "judge")
+	return filepath.Join(dir, "deveil", "judge")
 }
 
 func applyProvider(opts *options) error {
@@ -334,7 +334,7 @@ func runScan(ctx context.Context, opts *options, paths []string, stdout, stderr 
 	findings, c, errs := analyzeAll(ctx, client, targets, static, opts, stderr)
 	sortFindings(findings)
 
-	reporter, err := output.NewReporterAs("decloak-judge", opts.format, stdout)
+	reporter, err := output.NewReporterAs("deveil-judge", opts.format, stdout)
 	if err != nil {
 		return exitError, err
 	}

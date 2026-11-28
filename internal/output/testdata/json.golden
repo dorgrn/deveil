@@ -1,5 +1,5 @@
 {
-  "tool": "decloak",
+  "tool": "deveil",
   "version": "dev",
   "total_findings": 2,
   "findings": [

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 func TestClassifyFile(t *testing.T) {

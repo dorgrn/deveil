@@ -1,6 +1,6 @@
-BINARY  := decloak
-JUDGE   := decloak-judge
-PKG     := github.com/dorgrn/decloak
+BINARY  := deveil
+JUDGE   := deveil-judge
+PKG     := github.com/dorgrn/deveil
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 COMMIT  ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo none)
 DATE    ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -12,10 +12,10 @@ LDFLAGS := -s -w \
 .PHONY: build build-judge test cover lint tidy update-golden clean bench-msb bench-msb-judge
 
 build:
-	CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o $(BINARY) ./cmd/decloak
+	CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o $(BINARY) ./cmd/deveil
 
 build-judge:
-	CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o $(JUDGE) ./cmd/decloak-judge
+	CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o $(JUDGE) ./cmd/deveil-judge
 
 test:
 	go test -race ./...

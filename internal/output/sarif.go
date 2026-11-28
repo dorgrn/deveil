@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"io"
 
-	"github.com/dorgrn/decloak/internal/model"
-	"github.com/dorgrn/decloak/internal/version"
+	"github.com/dorgrn/deveil/internal/model"
+	"github.com/dorgrn/deveil/internal/version"
 )
 
 type SARIFReporter struct {
@@ -111,7 +111,7 @@ func (sr *SARIFReporter) Write(findings []model.Finding) error {
 
 	toolName := sr.tool
 	if toolName == "" {
-		toolName = "decloak"
+		toolName = "deveil"
 	}
 	log := sarifLog{
 		Version: "2.1.0",
@@ -121,7 +121,7 @@ func (sr *SARIFReporter) Write(findings []model.Finding) error {
 				Tool: sarifTool{
 					Driver: sarifDriver{
 						Name:           toolName,
-						InformationURI: "https://github.com/dorgrn/decloak",
+						InformationURI: "https://github.com/dorgrn/deveil",
 						Version:        version.Version,
 						Rules:          rules,
 					},

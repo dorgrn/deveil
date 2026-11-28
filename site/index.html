@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- No network after load: the scanner runs in WebAssembly and this policy blocks any fetch/XHR/WebSocket. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:">
-<title>decloak: see what's hiding in an AI agent skill</title>
-<meta name="description" content="Paste a SKILL.md, AGENTS.md, rules file or MCP server script. decloak decodes hidden instructions in your browser; nothing is uploaded.">
+<title>deveil: see what's hiding in an AI agent skill</title>
+<meta name="description" content="Paste a SKILL.md, AGENTS.md, rules file or MCP server script. deveil decodes hidden instructions in your browser; nothing is uploaded.">
 <style>
   :root { --bg:#16181d; --panel:#1f2229; --fg:#e6e6e6; --dim:#9aa0aa; --crit:#ff5370; --high:#f78c6c; --med:#ffcb6b; --low:#89ddff; --acc:#c792ea; }
   * { box-sizing: border-box; }
@@ -40,7 +40,7 @@
 </head>
 <body>
 <main>
-  <h1><span>decloak</span>: see what's hiding in an AI agent skill</h1>
+  <h1><span>deveil</span>: see what's hiding in an AI agent skill</h1>
   <p class="sub">Paste a <code>SKILL.md</code>, <code>AGENTS.md</code>, Cursor rule or MCP server script. The scanner is compiled to WebAssembly and runs in this tab. Nothing is uploaded: the scanner has no network code, and this page's security policy blocks requests to any other site.</p>
 
   <div class="grid">
@@ -66,8 +66,8 @@
   </div>
 
   <footer>
-    Same engine as the CLI. For your whole machine, run <code>decloak audit</code>: it finds every skill, rules file and MCP config for Claude Code, Cursor, Codex, Gemini CLI and others.
-    <a href="https://github.com/dorgrn/decloak">github.com/dorgrn/decloak</a>
+    Same engine as the CLI. For your whole machine, run <code>deveil audit</code>: it finds every skill, rules file and MCP config for Claude Code, Cursor, Codex, Gemini CLI and others.
+    <a href="https://github.com/dorgrn/deveil">github.com/dorgrn/deveil</a>
   </footer>
 </main>
 <script src="wasm_exec.js"></script>

@@ -5,7 +5,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 // Reporter writes scan findings in a specific output representation.
@@ -14,13 +14,13 @@ type Reporter interface {
 }
 
 // NewReporter returns a Table, JSON, or SARIF 2.1.0 reporter that identifies
-// itself as decloak.
+// itself as deveil.
 func NewReporter(format string, w io.Writer) (Reporter, error) {
-	return NewReporterAs("decloak", format, w)
+	return NewReporterAs("deveil", format, w)
 }
 
 // NewReporterAs is NewReporter with an explicit tool name, for companion
-// binaries such as decloak-judge.
+// binaries such as deveil-judge.
 func NewReporterAs(tool, format string, w io.Writer) (Reporter, error) {
 	switch strings.ToLower(strings.TrimSpace(format)) {
 	case "table":

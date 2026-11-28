@@ -1,6 +1,6 @@
 // Package lock records SHA-256 hashes of agent files so that silent changes
 // to an approved skill, rules file, or MCP server script (a "rug pull") are
-// caught by `decloak verify`.
+// caught by `deveil verify`.
 package lock
 
 import (
@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 // Version is the lock file format version.
@@ -79,7 +79,7 @@ func (lf *File) Write(path string) error {
 func Read(path string) (*File, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return nil, fmt.Errorf("read lock file (run `decloak lock` first): %w", err)
+		return nil, fmt.Errorf("read lock file (run `deveil lock` first): %w", err)
 	}
 	var lf File
 	if err := json.Unmarshal(data, &lf); err != nil {

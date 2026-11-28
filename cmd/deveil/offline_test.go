@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// TestBinaryIsOffline guarantees decloak can never send scanned content over
+// TestBinaryIsOffline guarantees deveil can never send scanned content over
 // the network or execute scanned code. ("net" itself is pulled in by pflag for
 // IP flag parsing and cannot open connections without these packages.)
 // The browser build is checked too: the demo page promises nothing is uploaded.
@@ -18,7 +18,7 @@ func TestBinaryIsOffline(t *testing.T) {
 		env       []string
 	}{
 		{"cli", ".", nil},
-		{"wasm", "../decloak-wasm", []string{"GOOS=js", "GOARCH=wasm"}},
+		{"wasm", "../deveil-wasm", []string{"GOOS=js", "GOARCH=wasm"}},
 	}
 	for _, b := range builds {
 		cmd := exec.Command("go", "list", "-deps", b.pkg) //nolint:gosec // G204: package paths are fixed above

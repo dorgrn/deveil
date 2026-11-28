@@ -5,8 +5,8 @@
     {
       "tool": {
         "driver": {
-          "name": "decloak",
-          "informationUri": "https://github.com/dorgrn/decloak",
+          "name": "deveil",
+          "informationUri": "https://github.com/dorgrn/deveil",
           "version": "dev",
           "rules": [
             {

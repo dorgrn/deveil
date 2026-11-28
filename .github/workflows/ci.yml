@@ -26,8 +26,8 @@ jobs:
         run: go test -race -coverprofile=coverage.out ./...
       - name: Smoke test CLI
         run: |
-          go run ./cmd/decloak scan ./testdata/corpus/benign --fail-on low
-          go run ./cmd/decloak scan ./testdata/corpus/malicious --fail-on low > /dev/null && exit 1 || test $? -eq 1
+          go run ./cmd/deveil scan ./testdata/corpus/benign --fail-on low
+          go run ./cmd/deveil scan ./testdata/corpus/malicious --fail-on low > /dev/null && exit 1 || test $? -eq 1
 
   lint:
     runs-on: ubuntu-latest

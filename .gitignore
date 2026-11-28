@@ -3,7 +3,7 @@ HANDOFF.md
 .donotcommit
 
 # Binaries
-/decloak
+/deveil
 *.exe
 *.out
 
@@ -23,4 +23,4 @@ coverage.out
 *.swp
 
 # Optional LLM judge binary
-/decloak-judge
+/deveil-judge

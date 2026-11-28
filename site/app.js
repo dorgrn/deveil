@@ -58,8 +58,8 @@ function render(res) {
   }
   const f = res.findings;
   if (!f.length) {
-    out.innerHTML = `<div class="summary clean">No findings. Nothing hidden that decloak recognizes.</div>
-      <div class="snip">decloak catches concealment. A malicious instruction written in plain sight still needs a human read.</div>`;
+    out.innerHTML = `<div class="summary clean">No findings. Nothing hidden that deveil recognizes.</div>
+      <div class="snip">deveil catches concealment. A malicious instruction written in plain sight still needs a human read.</div>`;
     return;
   }
   const counts = {};
@@ -79,23 +79,23 @@ function render(res) {
 }
 
 function scan() {
-  render(JSON.parse(globalThis.decloakScan($("name").value || "SKILL.md", $("src").value)));
+  render(JSON.parse(globalThis.deveilScan($("name").value || "SKILL.md", $("src").value)));
 }
 
 function load(key) {
   $("src").value = EXAMPLES[key].text;
   $("name").value = EXAMPLES[key].name;
-  if (globalThis.decloakReady) scan();
+  if (globalThis.deveilReady) scan();
 }
 
 $("ex").addEventListener("change", (e) => load(e.target.value));
 $("go").addEventListener("click", scan);
 let t;
-$("src").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => globalThis.decloakReady && scan(), 300); });
+$("src").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => globalThis.deveilReady && scan(), 300); });
 load("tag");
 
 const go = new Go();
-WebAssembly.instantiateStreaming(fetch("decloak.wasm"), go.importObject)
+WebAssembly.instantiateStreaming(fetch("deveil.wasm"), go.importObject)
   .then(({ instance }) => {
     go.run(instance);
     $("go").disabled = false;

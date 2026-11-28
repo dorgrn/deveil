@@ -17,7 +17,7 @@ var (
 // String formats the version, omitting commit and date when the build did not
 // record them (module-proxy builds carry no VCS metadata).
 func String() string {
-	s := "decloak " + Version
+	s := "deveil " + Version
 	var extra []string
 	if Commit != "none" {
 		extra = append(extra, "commit "+Commit)

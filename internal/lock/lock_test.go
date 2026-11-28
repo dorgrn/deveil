@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 func TestLockDetectsDrift(t *testing.T) {
@@ -16,7 +16,7 @@ func TestLockDetectsDrift(t *testing.T) {
 	write(t, server, "print('ok')")
 
 	targets := []model.TargetFile{{Path: skill}, {Path: server}}
-	lockPath := filepath.Join(dir, "decloak.lock")
+	lockPath := filepath.Join(dir, "deveil.lock")
 	if err := Build(targets).Write(lockPath); err != nil {
 		t.Fatal(err)
 	}

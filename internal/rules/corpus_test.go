@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/dorgrn/decloak/internal/model"
-	"github.com/dorgrn/decloak/internal/traversal"
+	"github.com/dorgrn/deveil/internal/model"
+	"github.com/dorgrn/deveil/internal/traversal"
 )
 
 type corpusManifest struct {

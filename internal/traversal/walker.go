@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 type WalkerConfig struct {
@@ -91,7 +91,7 @@ func (w *Walker) discoverInto(ctx context.Context, rootPath string, seen map[str
 			// An unreadable entry below the root should not abort the whole scan.
 			if path != rootPath {
 				if w.cfg.Verbose {
-					fmt.Fprintf(os.Stderr, "[decloak] warning: skipping %s: %v\n", path, walkErr)
+					fmt.Fprintf(os.Stderr, "[deveil] warning: skipping %s: %v\n", path, walkErr)
 				}
 				if d != nil && d.IsDir() {
 					return filepath.SkipDir
@@ -118,7 +118,7 @@ func (w *Walker) discoverInto(ctx context.Context, rootPath string, seen map[str
 		if w.cfg.ResolveMCP && IsMCPConfigFile(path) {
 			mcpTargets, err := ResolveMCPServerScripts(path)
 			if err != nil && w.cfg.Verbose {
-				fmt.Fprintf(os.Stderr, "[decloak] warning: failed to parse MCP config %s: %v\n", path, err)
+				fmt.Fprintf(os.Stderr, "[deveil] warning: failed to parse MCP config %s: %v\n", path, err)
 			}
 			for _, mt := range mcpTargets {
 				addTarget(mt.Path, mt.Language, mt.SourceOrigin)

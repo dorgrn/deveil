@@ -4,8 +4,8 @@ import (
 	"embed"
 	"fmt"
 
-	"github.com/dorgrn/decloak/internal/model"
-	"github.com/dorgrn/decloak/internal/parser"
+	"github.com/dorgrn/deveil/internal/model"
+	"github.com/dorgrn/deveil/internal/parser"
 	"github.com/odvcencio/gotreesitter"
 )
 

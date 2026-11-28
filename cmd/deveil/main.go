@@ -12,12 +12,12 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/dorgrn/decloak/internal/lock"
-	"github.com/dorgrn/decloak/internal/model"
-	"github.com/dorgrn/decloak/internal/output"
-	"github.com/dorgrn/decloak/internal/rules"
-	"github.com/dorgrn/decloak/internal/traversal"
-	"github.com/dorgrn/decloak/internal/version"
+	"github.com/dorgrn/deveil/internal/lock"
+	"github.com/dorgrn/deveil/internal/model"
+	"github.com/dorgrn/deveil/internal/output"
+	"github.com/dorgrn/deveil/internal/rules"
+	"github.com/dorgrn/deveil/internal/traversal"
+	"github.com/dorgrn/deveil/internal/version"
 	"github.com/spf13/cobra"
 )
 
@@ -74,15 +74,15 @@ func newRootCmd(stdout, stderr io.Writer) *cobra.Command {
 	opts := &ScanOptions{}
 
 	rootCmd := &cobra.Command{
-		Use:   "decloak",
+		Use:   "deveil",
 		Short: "See what's hiding in your AI agent's skills, rules, and MCP servers, without running them",
-		Long: `decloak is a 100% offline static scanner for AI agent instructions (AGENTS.md,
+		Long: `deveil is a 100% offline static scanner for AI agent instructions (AGENTS.md,
 SKILL.md, CLAUDE.md, rules files) and local MCP servers. It parses Markdown,
 Python, JavaScript, TypeScript, TSX/JSX, shell, and PowerShell to find hidden
 prompt injections, invisible Unicode, encoded payloads, download-and-exec
 chains, image-carried instructions, and credential exfiltration directives.
 
-decloak never executes scanned code and contains no network client.`,
+deveil never executes scanned code and contains no network client.`,
 		SilenceUsage: true,
 	}
 	rootCmd.SetOut(stdout)
@@ -91,9 +91,9 @@ decloak never executes scanned code and contains no network client.`,
 	scanCmd := &cobra.Command{
 		Use:   "scan [path...]",
 		Short: "Scan files or directories (default: current directory)",
-		Example: `  decloak scan .
-  decloak scan ~/.claude/skills --format sarif
-  git diff --name-only origin/main... | decloak scan --stdin-paths`,
+		Example: `  deveil scan .
+  deveil scan ~/.claude/skills --format sarif
+  git diff --name-only origin/main... | deveil scan --stdin-paths`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			paths := args
 			if opts.StdinPaths {
@@ -170,7 +170,7 @@ directory, then scans them. Everything stays on this machine.`,
 	}
 	verifyCmd := &cobra.Command{
 		Use:   "verify [path...]",
-		Short: "Fail if any agent file changed, appeared, or disappeared since `decloak lock`",
+		Short: "Fail if any agent file changed, appeared, or disappeared since `deveil lock`",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			want, err := lock.Read(lockFile)
 			if err != nil {
@@ -188,12 +188,12 @@ directory, then scans them. Everything stays on this machine.`,
 			for _, d := range drift {
 				_, _ = fmt.Fprintf(stdout, "%-8s %s\n", d.Kind, d.Path)
 			}
-			_, _ = fmt.Fprintf(stderr, "\n%d files drifted from %s. Review the changes, then run `decloak lock` to accept them.\n", len(drift), lockFile)
+			_, _ = fmt.Fprintf(stderr, "\n%d files drifted from %s. Review the changes, then run `deveil lock` to accept them.\n", len(drift), lockFile)
 			return exitCodeError{code: exitFindings}
 		},
 	}
 	for _, c := range []*cobra.Command{lockCmd, verifyCmd} {
-		c.Flags().StringVar(&lockFile, "lock-file", "decloak.lock", "Path to the lock file")
+		c.Flags().StringVar(&lockFile, "lock-file", "deveil.lock", "Path to the lock file")
 		c.Flags().BoolVar(&opts.ResolveMCP, "resolve-mcp", true, "Include local MCP server scripts referenced by MCP configs")
 		c.Flags().Int64Var(&opts.MaxFileSizeMB, "max-file-size-mb", 10, "Maximum file size in MB")
 	}
@@ -219,7 +219,7 @@ directory, then scans them. Everything stays on this machine.`,
 
 	versionCmd := &cobra.Command{
 		Use:   "version",
-		Short: "Print the decloak version",
+		Short: "Print the deveil version",
 		Run: func(cmd *cobra.Command, args []string) {
 			_, _ = fmt.Fprintln(stdout, version.String())
 		},
@@ -242,7 +242,7 @@ func addScanFlags(cmd *cobra.Command, opts *ScanOptions) {
 	cmd.Flags().BoolVarP(&opts.Verbose, "verbose", "v", false, "Verbose diagnostics on stderr")
 	cmd.Flags().BoolVar(&opts.Policy, "policy", false, "Enable the capability/policy layer (POL-* rules): visible dangerous behavior, not just concealed content")
 	cmd.Flags().StringSliceVar(&opts.IgnoreRules, "ignore-rule", nil, "Rule IDs to suppress (repeatable or comma-separated, e.g. SKL-PERM-006)")
-	cmd.Flags().StringVar(&opts.IgnoreFile, "ignore-file", "", "Path to ignore file (default: .decloakignore in working directory if present)")
+	cmd.Flags().StringVar(&opts.IgnoreFile, "ignore-file", "", "Path to ignore file (default: .deveilignore in working directory if present)")
 }
 
 func defaultPaths(args []string) []string {
@@ -320,7 +320,7 @@ func loadIgnoreFilter(opts *ScanOptions) (*rules.IgnoreFilter, error) {
 	if opts.IgnoreFile != "" {
 		filter, err = rules.LoadIgnoreFile(opts.IgnoreFile, false)
 	} else {
-		filter, err = rules.LoadIgnoreFile(".decloakignore", true)
+		filter, err = rules.LoadIgnoreFile(".deveilignore", true)
 	}
 	if err != nil {
 		return nil, fmt.Errorf("failed to load ignore file: %w", err)

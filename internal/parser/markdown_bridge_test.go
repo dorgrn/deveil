@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dorgrn/decloak/internal/model"
+	"github.com/dorgrn/deveil/internal/model"
 )
 
 func TestExtractEmbeddedCodeBlocks(t *testing.T) {
